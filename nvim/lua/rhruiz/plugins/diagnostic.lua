@@ -13,9 +13,12 @@ return {
       auto_open = false,
       auto_close = false,
       auto_preview = true,
-      auto_fold = false,
-      auto_jump = {"lsp_definitions"},
-      use_diagnostic_signs = true,
+      auto_jump = false,
+      modes = {
+        lsp_definitions = {
+          auto_jump = true,
+        },
+      },
     },
   },
 }

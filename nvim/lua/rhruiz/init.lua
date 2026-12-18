@@ -1,10 +1,10 @@
+vim.opt.messagesopt:append({ maxheight = 50, timeout = 4500 })
 require('vim._core.ui2').enable({
 	enable = true,
 	msg = {
-		target = "cmd",
+		targets = "cmd",
 		pager = { height = 0.5 },
 		dialog = { height = 0.5 },
-		messagesopt = { maxheight = 0.5, timeout = 4500 },
 		msg = { height = 0.5 },
 	}
 })
