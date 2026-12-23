@@ -55,3 +55,21 @@ vim.api.nvim_create_autocmd('TextPutPost', {
     vim.hl.hl_op()
   end,
 })
+
+vim.api.nvim_create_autocmd("BufReadCmd", {
+  pattern = "zipfile://*",
+  callback = function(args)
+    local zip_uri = args.match:gsub("^zipfile://", "zip://"):gsub("::", "/")
+    local existing_buf = vim.fn.bufnr(zip_uri)
+
+    if existing_buf ~= -1 and existing_buf ~= args.buf then
+      vim.api.nvim_buf_delete(existing_buf, { force = true })
+    end
+
+    vim.api.nvim_buf_set_name(args.buf, zip_uri)
+    vim.api.nvim_exec_autocmds("BufReadCmd", {
+      buffer = args.buf,
+      modeline = false,
+    })
+  end,
+})
