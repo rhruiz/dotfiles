@@ -198,10 +198,8 @@ return {
       --  You can press `g?` for help in this menu.
       require('mason').setup()
 
-      local capabilities = vim.lsp.protocol.make_client_capabilities()
       for server_name, server in pairs(servers) do
         server.capabilities = require('blink.cmp').get_lsp_capabilities(server.capabilities)
-        server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
         vim.lsp.config(server_name, server)
       end
 
